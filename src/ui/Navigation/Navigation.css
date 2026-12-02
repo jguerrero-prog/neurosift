@@ -36,6 +36,24 @@
   inline-size: auto;
 }
 
+/* With a wordmark, the mark and lettering keep their drawn sizes. */
+.ns-app-bar-home--wordmark .ns-app-bar-logo {
+  block-size: auto;
+}
+
+.ns-app-bar-home--wordmark .ns-app-bar-logo > * {
+  block-size: auto;
+}
+
+.ns-app-bar-wordmark {
+  display: flex;
+}
+
+/* With a byline under the wordmark, the mark lines up with the wordmark's row, not both lines. */
+.ns-app-bar-home--wordmark:has(.ns-app-bar-byline) {
+  align-items: start;
+}
+
 .ns-app-bar-name {
   font: var(--type-h4);
   letter-spacing: var(--type-h4-letter-spacing);
