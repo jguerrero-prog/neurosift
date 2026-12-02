@@ -31,6 +31,8 @@ interface AppBarProps {
   homeHref: string;
   /** The mark beside the name; decorative, since the link is named. */
   logo: ReactNode;
+  /** Drawn lettering shown in place of the typed name, which stays the link's text. */
+  wordmark?: ReactNode;
   name?: string;
   /** A short line under the name, set to its end, such as who a tool in the suite comes from. */
   byline?: ReactNode;
@@ -55,6 +57,7 @@ function useNarrow() {
 export function AppBar({
   homeHref,
   logo,
+  wordmark,
   name = "Neurosift",
   byline,
   actions,
@@ -62,12 +65,22 @@ export function AppBar({
   const narrow = useNarrow();
   return (
     <header className="ns-app-bar">
-      <a className="ns-app-bar-home" href={homeHref}>
+      <a
+        className={`ns-app-bar-home${wordmark ? " ns-app-bar-home--wordmark" : ""}`}
+        href={homeHref}
+      >
         <span className="ns-app-bar-logo" aria-hidden="true">
           {logo}
         </span>
         <span className="ns-app-bar-title">
-          <span className="ns-app-bar-name">{name}</span>
+          {wordmark && (
+            <span className="ns-app-bar-wordmark" aria-hidden="true">
+              {wordmark}
+            </span>
+          )}
+          <span className={wordmark ? "ns-visually-hidden" : "ns-app-bar-name"}>
+            {name}
+          </span>
           {/* The space keeps "Brain by" apart in the link's name; the grid doesn't lay it out. */}
           {byline && " "}
           {byline && <span className="ns-app-bar-byline">{byline}</span>}

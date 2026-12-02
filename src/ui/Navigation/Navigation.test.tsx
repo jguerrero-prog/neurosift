@@ -81,6 +81,42 @@ describe("AppBar", () => {
     );
   });
 
+  it("shows a drawn wordmark in place of the typed name, and the link keeps the name", () => {
+    render(
+      <AppBar
+        homeHref="/"
+        logo={<img src="/mark.svg" alt="" />}
+        wordmark={<span data-testid="wordmark" />}
+        actions={[]}
+      />,
+    );
+    const home = screen.getByRole("link", { name: "Neurosift" });
+    expect(within(home).getByTestId("wordmark")).toBeTruthy();
+    expect(home.querySelector(".ns-app-bar-name")).toBeNull();
+    expect(home.querySelector(".ns-visually-hidden")?.textContent).toBe(
+      "Neurosift",
+    );
+  });
+
+  it("keeps the byline under a wordmark, with the full name on the link", () => {
+    render(
+      <AppBar
+        homeHref="/"
+        logo={<img src="/mark.svg" alt="" />}
+        wordmark={<span data-testid="wordmark" />}
+        name="Neurosift Brain"
+        byline={<>on DANDI Atlas</>}
+        actions={[]}
+      />,
+    );
+    const home = screen.getByRole("link", {
+      name: "Neurosift Brain on DANDI Atlas",
+    });
+    const title = home.querySelector(".ns-app-bar-title");
+    expect(title?.firstElementChild?.className).toBe("ns-app-bar-wordmark");
+    expect(title?.lastElementChild?.className).toBe("ns-app-bar-byline");
+  });
+
   it("gives every action a name, visible or not, and opens external links in a new tab", () => {
     setup();
     expect(
